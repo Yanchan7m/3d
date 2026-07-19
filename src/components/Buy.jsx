@@ -22,7 +22,7 @@ export default function Buy({ onAdd }) {
       <div className="wrap sec-pad">
         <div className="buy">
           <div className="buy-stage">
-            <Jar3D progress={turn} dark={dark} />
+            <Jar3D progress={turn} dark={dark} camZ={4.2} />
           </div>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
