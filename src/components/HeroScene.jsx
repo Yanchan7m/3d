@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ContactShadows, Environment, Lightformer } from '@react-three/drei'
+import { ContactShadows, Environment } from '@react-three/drei'
 import { useRef } from 'react'
 import * as THREE from 'three'
 import { Bottle, useBottleGeometry, useLabelTexture } from './bottleParts.jsx'
@@ -67,12 +67,7 @@ export default function HeroScene({ dark = false }) {
         <ArrivingBottle key={i} index={i} target={t} labelTex={labelTex} geo={geo} dark={dark} />
       ))}
 
-      <Environment resolution={256}>
-        <Lightformer intensity={2.2} form="rect" position={[0, 3, 1.5]} scale={[6, 6, 1]} rotation={[Math.PI / 2, 0, 0]} />
-        <Lightformer intensity={2.4} form="rect" position={[-4, 0.5, 3]} scale={[1.4, 6, 1]} />
-        <Lightformer intensity={2.4} form="rect" position={[4, 0.5, 3]} scale={[1.4, 6, 1]} />
-        <Lightformer intensity={1.1} form="rect" position={[0, 0, -5]} scale={[8, 8, 1]} />
-      </Environment>
+      <Environment preset="apartment" environmentIntensity={1} />
 
       <ContactShadows position={[0, -1.16, 0]} opacity={dark ? 0.44 : 0.24} scale={10} blur={2.8} far={3.4} color="#3a260a" />
     </Canvas>

@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ContactShadows, Environment, Lightformer } from '@react-three/drei'
+import { ContactShadows, Environment } from '@react-three/drei'
 import { useRef } from 'react'
 import * as THREE from 'three'
 import { Bottle, useBottleGeometry, useLabelTexture } from './bottleParts.jsx'
@@ -41,13 +41,7 @@ export default function Jar3D({ progress, dark = false, height = '100%', camZ = 
 
       <JarModel progress={progress} dark={dark} />
 
-      <Environment resolution={256}>
-        <Lightformer intensity={2.2} form="rect" position={[0, 3, 1.5]} scale={[5, 5, 1]} rotation={[Math.PI / 2, 0, 0]} />
-        <Lightformer intensity={2.4} form="rect" position={[-3, 0.5, 2.5]} scale={[1.2, 5, 1]} />
-        <Lightformer intensity={2.4} form="rect" position={[3, 0.5, 2.5]} scale={[1.2, 5, 1]} />
-        <Lightformer intensity={1.1} form="rect" position={[0, 0, -4]} scale={[6, 6, 1]} />
-        <Lightformer intensity={1.4} form="ring" color="#fff1d8" position={[2, 3, -2]} scale={3} />
-      </Environment>
+      <Environment preset="apartment" environmentIntensity={1} />
 
       <ContactShadows position={[0, -1.18, 0]} opacity={dark ? 0.5 : 0.3} scale={6} blur={2.8} far={3} color="#3a260a" />
     </Canvas>
