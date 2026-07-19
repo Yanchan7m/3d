@@ -7,7 +7,7 @@ const FACTS = [
   ['Format', '60 gélules végétales'],
   ['Cure', '1 mois'],
   ['Prise', '2 par jour, au repas'],
-  ['Contenant', 'Verre ambré recyclable'],
+  ['Contenant', 'Verre clair recyclable'],
 ]
 
 export default function Buy({ onAdd }) {
@@ -32,7 +32,7 @@ export default function Buy({ onAdd }) {
           >
             <div className="label">Commander</div>
             <h2>Trois Racines</h2>
-            <p style={{ color: 'var(--ink-soft)', marginTop: '1rem', maxWidth: '40ch' }}>
+            <p className="buy-lead">
               La cure d'un mois. Livraison offerte dès la première commande, sans engagement.
             </p>
             <div className="price-lg">34&nbsp;€ <small>· soit 1,13 € / jour</small></div>
