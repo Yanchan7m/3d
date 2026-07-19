@@ -70,11 +70,13 @@ const barSvg = ean13Svg(EAN_BASE12)
 fs.writeFileSync('public/racine-qr.svg', qrSvg)
 fs.writeFileSync('public/racine-barcode.svg', barSvg)
 
-// inject into the label template
-const tpl = fs.readFileSync('label.html', 'utf-8')
-const out = tpl.replace('<!--QR-->', qrSvg).replace('<!--BARCODE-->', barSvg)
-fs.writeFileSync('label.out.html', out)
+// inject into both label templates (portrait + wide)
+for (const [tplFile, outFile] of [['label.html', 'label.out.html'], ['label-wide.html', 'label-wide.out.html']]) {
+  const tpl = fs.readFileSync(tplFile, 'utf-8')
+  const out = tpl.replace('<!--QR-->', qrSvg).replace('<!--BARCODE-->', barSvg)
+  fs.writeFileSync(outFile, out)
+}
 
 console.log('QR ->', QR_URL)
 console.log('EAN13 base', EAN_BASE12, '(check digit computed)')
-console.log('written: public/racine-qr.svg, public/racine-barcode.svg, label.out.html')
+console.log('written: public/racine-qr.svg, public/racine-barcode.svg, label.out.html, label-wide.out.html')

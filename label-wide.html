@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { background: #ffffff; }
+      .label {
+        width: 2400px; height: 1000px; background: #ffffff; position: relative;
+        font-family: "Hoefler Text", "Iowan Old Style", Georgia, "Times New Roman", serif;
+        color: #1b1815; display: flex; align-items: center; justify-content: space-between;
+        padding: 90px 150px; gap: 60px;
+      }
+      .frame { position: absolute; inset: 40px; border: 2px solid #e4ddcd; border-radius: 8px; }
+      .frame::before { content: ""; position: absolute; inset: 12px; border: 1px solid #efe9db; border-radius: 4px; }
+
+      .side { display: flex; flex-direction: column; align-items: center; gap: 16px; z-index: 1; width: 360px; }
+      .side .qr { width: 190px; height: 190px; }
+      .side .qr svg { width: 100%; height: 100%; display: block; }
+      .side .bar { width: 340px; }
+      .side .bar svg { width: 100%; height: auto; display: block; }
+      .side .cap { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 20px; letter-spacing: 0.2em; text-transform: uppercase; color: #9a917f; }
+
+      .main { display: flex; flex-direction: column; align-items: center; gap: 26px; z-index: 1; text-align: center; }
+      .eyebrow { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 26px; letter-spacing: 0.42em; text-transform: uppercase; color: #9a917f; font-weight: 600; padding-left: 0.42em; }
+      .mark { width: 120px; height: 120px; }
+      .brand { font-size: 128px; letter-spacing: 0.34em; padding-left: 0.34em; font-weight: 500; line-height: 1; }
+      .rule { width: 84px; height: 2px; background: #b0803a; }
+      .product { font-size: 74px; font-style: italic; color: #8a6329; line-height: 1.05; }
+      .ingredients { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 28px; letter-spacing: 0.28em; text-transform: uppercase; color: #5c5548; font-weight: 500; }
+      .dose { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 26px; letter-spacing: 0.16em; text-transform: uppercase; color: #1b1815; font-weight: 600; margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="label">
+      <div class="frame"></div>
+
+      <div class="side">
+        <div class="qr"><!--QR--></div>
+        <div class="cap">Scanner</div>
+      </div>
+
+      <div class="main">
+        <div class="eyebrow">Complément alimentaire</div>
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+          <g fill="none" stroke="#b0803a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 84 C50 60 44 46 36 36" /><path d="M50 84 C50 58 58 44 66 34" /><path d="M50 76 C50 60 50 52 50 40" />
+            <path d="M36 40 C24 34 20 24 24 16 C34 16 42 22 44 34" /><path d="M64 38 C76 32 80 22 76 14 C66 15 58 21 56 33" /><path d="M50 44 C42 30 44 18 50 10 C56 18 58 30 50 44" />
+          </g>
+        </svg>
+        <div class="brand">RACINE</div>
+        <div class="rule"></div>
+        <div class="product">Trois Racines</div>
+        <div class="ingredients">Curcuma · Shiitaké · Maca</div>
+        <div class="dose">60 gélules végétales · Cure 1 mois</div>
+      </div>
+
+      <div class="side">
+        <div class="bar"><!--BARCODE--></div>
+        <div class="cap">Fabriqué en France</div>
+      </div>
+    </div>
+  </body>
+</html>
